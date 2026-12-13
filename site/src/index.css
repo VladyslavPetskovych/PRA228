@@ -95,8 +95,57 @@ html {
   to { transform: translateX(100%); }
 }
 
+/* ---------- Новорічний декор (1 грудня — 14 січня) ---------- */
+/* Вогники на ялинці мерехтять із різними затримками */
+.xmas-light {
+  animation: xmas-twinkle 1.6s ease-in-out infinite;
+}
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.xmas-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xmas-star 3.2s ease-in-out infinite;
+}
+@keyframes xmas-star {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.8; transform: scale(0.72) rotate(45deg); }
+}
+
+/* Кулька під бургером: обидва шари обертаються навколо точки кріплення нитки */
+.xmas-bauble-sway,
+.xmas-bauble-swing {
+  transform-origin: 50% 0;
+}
+.xmas-bauble-sway {
+  animation: xmas-bauble-sway 3.4s ease-in-out infinite;
+}
+@keyframes xmas-bauble-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+@media (hover: hover) {
+  .group:hover .xmas-bauble-swing {
+    animation: xmas-bauble-swing 1.2s ease-in-out infinite;
+  }
+}
+@keyframes xmas-bauble-swing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(22deg); }
+  75% { transform: rotate(-22deg); }
+}
+
 /* Повага до налаштувань «менше руху» */
 @media (prefers-reduced-motion: reduce) {
+  .xmas-light,
+  .xmas-star,
+  .xmas-bauble-sway,
+  .xmas-bauble-swing,
+  .group:hover .xmas-bauble-swing {
+    animation: none !important;
+  }
   .smart-img,
   .reveal {
     opacity: 1 !important;

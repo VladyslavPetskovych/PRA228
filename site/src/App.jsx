@@ -15,6 +15,8 @@ import { Provider } from "react-redux";
 import store from "./redux/store";
 import ScrollToTop from "./components/utils/ScrollToTop";
 import MetaPixelPageView from "./components/utils/MetaPixelPageView";
+import { CHRISTMAS } from "./components/utils/christmas/season";
+import Snowfall from "./components/utils/christmas/Snowfall";
 
 // Плавна поява кожної нової сторінки
 function AnimatedRoutes() {
@@ -65,6 +67,7 @@ function App() {
           </main>
           <Footer />
         </div>
+        {CHRISTMAS && <Snowfall />}
       </Router>
     </Provider>
   );
